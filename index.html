@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>커피 랜덤 게임</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-labelledby="page-title">
+        <div class="brand">
+          <div class="brand-top">
+            <p class="eyebrow">Coffee Bet</p>
+            <button id="shareButton" class="share-button" type="button">공유</button>
+          </div>
+          <h1 id="page-title">커피 랜덤 게임</h1>
+          <p class="tagline">오늘 커피는 누가 살까?</p>
+        </div>
+
+        <div class="game-grid">
+          <section class="control-panel" aria-label="참가자 설정">
+            <div class="panel-head">
+              <h2>참가자</h2>
+              <button id="sampleButton" class="ghost-button" type="button">예시</button>
+            </div>
+
+            <form id="nameForm" class="name-form">
+              <label class="sr-only" for="nameInput">참가자 이름</label>
+              <input
+                id="nameInput"
+                name="name"
+                type="text"
+                maxlength="18"
+                autocomplete="off"
+                placeholder="이름 입력"
+              />
+              <button type="submit">추가</button>
+            </form>
+
+            <div id="playerList" class="player-list" aria-live="polite"></div>
+
+            <div class="panel-actions">
+              <button id="clearButton" class="ghost-button" type="button">초기화</button>
+              <button id="playButton" class="spin-button" type="button">게임 시작</button>
+            </div>
+          </section>
+
+          <section class="game-panel" aria-label="커피 랜덤 게임">
+            <div id="modeTabs" class="mode-tabs" aria-label="게임 선택">
+              <button class="mode-tab is-active" data-mode="roulette" type="button">룰렛</button>
+              <button class="mode-tab" data-mode="cups" type="button">컵 뽑기</button>
+              <button class="mode-tab" data-mode="cards" type="button">카드</button>
+              <button class="mode-tab" data-mode="dice" type="button">주사위</button>
+            </div>
+
+            <div class="boards">
+              <div id="rouletteBoard" class="game-board is-active">
+                <div class="wheel-frame">
+                  <div class="pointer" aria-hidden="true"></div>
+                  <div id="wheel" class="wheel" aria-hidden="true">
+                    <div id="wheelLabels" class="wheel-labels"></div>
+                  </div>
+                  <div class="wheel-center">
+                    <span>COFFEE</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="cupsBoard" class="game-board pick-board">
+                <p id="cupPrompt" class="pick-prompt">컵을 준비하면 순서대로 직접 고를 수 있어요.</p>
+                <div id="cupGrid" class="cup-grid"></div>
+              </div>
+
+              <div id="cardsBoard" class="game-board pick-board">
+                <p id="cardPrompt" class="pick-prompt">카드를 준비하면 순서대로 직접 고를 수 있어요.</p>
+                <div id="cardGrid" class="card-grid"></div>
+              </div>
+
+              <div id="diceBoard" class="game-board dice-board">
+                <div id="diceGrid" class="dice-grid" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div id="resultCard" class="result-card" aria-live="polite">
+              <p id="resultKicker" class="result-kicker">룰렛 결과</p>
+              <strong id="resultName">준비 완료</strong>
+            </div>
+          </section>
+        </div>
+
+        <section class="history-strip" aria-label="결과 기록">
+          <div class="history-head">
+            <h2>기록</h2>
+            <button id="historyButton" class="icon-button" type="button" aria-label="기록 지우기" title="기록 지우기">
+              &#8635;
+            </button>
+          </div>
+          <ol id="historyList" class="history-list"></ol>
+        </section>
+      </section>
+    </main>
+
+    <template id="playerChipTemplate">
+      <button class="player-chip" type="button">
+        <span></span>
+        <b aria-hidden="true">&times;</b>
+      </button>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
